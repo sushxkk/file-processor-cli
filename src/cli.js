@@ -5,7 +5,7 @@ program
     .requiredOption('-i, --input <file>', 'Input file path')
     .requiredOption('-o, --output <file>', 'Output file path')
     .requiredOption('--op <operation>', 'Operation: filter | transform | sort | stats')
-    // Optional flags (only needed for certain ops)
+    // Optional flags
     .option('--field <field>', 'Field/column to operate on')
     .option('--gt <number>', 'Greater-than filter value', parseFloat)
     .option('--lt <number>', 'Less-than filter value', parseFloat)

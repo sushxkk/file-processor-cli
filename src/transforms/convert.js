@@ -40,7 +40,6 @@ class ObjectToCsv extends Transform {
 
         const row = keys.map(k => {
             const val = String(object[k]);
-            // quote fields that contain commas, quotes, or newlines
             return /[",\n]/.test(val) ? `"${val.replace(/"/g, '""')}"` : val;
         }).join(',');
 

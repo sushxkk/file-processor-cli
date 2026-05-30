@@ -18,10 +18,10 @@ function runWorker(records, field) {
     return new Promise((resolve, reject) => {
         const worker = new Worker(
             path.resolve(__dirname, '../workers/compute.js'),
-            { workerData: { records, field } }   // passed as-is to workerData
+            { workerData: { records, field } }   
         );
 
-        worker.on('message', resolve);  // parentPort.postMessage() triggers this
+        worker.on('message', resolve);  
         worker.on('error',   reject);
         worker.on('exit', code => {
             if (code !== 0) reject(new Error(`Worker exited with code ${code}`));
@@ -38,7 +38,6 @@ async function computeStats(input, output, field) {
 
     console.log('\nStats result:', result);
 
-    // write result to output file
     fs.writeFileSync(output, JSON.stringify(result, null, 2));
 }
 

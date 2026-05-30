@@ -17,10 +17,8 @@ function computeStats(records, field) {
     return { field, count, average, min, max };
 }
 
-// workerData is whatever we pass in when creating the Worker
 const { records, field } = workerData;
 
 const result = computeStats(records, field);
 
-// send result back to the main thread
 parentPort.postMessage(result);
